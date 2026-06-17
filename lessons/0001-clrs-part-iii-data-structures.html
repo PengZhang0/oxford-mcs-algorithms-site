@@ -1,0 +1,1906 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLRS Part III: Data Structures</title>
+  <style>
+    :root {
+      --paper: #f4f2ec;
+      --panel: #fffdf7;
+      --ink: #1f2529;
+      --muted: #5b646b;
+      --line: #d7d9d2;
+      --line-strong: #b8c1b8;
+      --teal: #287b72;
+      --green: #2f6d55;
+      --blue: #0c1729;
+      --blue-2: #111f35;
+      --code: #dce9ea;
+      --red: #a94442;
+      --amber: #9b641f;
+      --shadow: 0 12px 35px rgba(20, 31, 38, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    code, kbd {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.92em;
+      background: #e9eee9;
+      border: 1px solid #d7ddd6;
+      border-radius: 4px;
+      padding: 0.08rem 0.28rem;
+    }
+
+    strong { font-weight: 750; }
+
+    .shell {
+      display: block;
+      width: min(1320px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 22px 0 64px;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 12px;
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      margin: 0 auto 16px;
+      color: var(--muted);
+      background: rgba(244, 242, 236, 0.97);
+      backdrop-filter: blur(8px);
+      font-size: 0.9rem;
+    }
+
+    .toc h2 {
+      display: none;
+    }
+
+    .toc a {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 4px;
+      padding: 3px 7px;
+      color: #34434a;
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .toc a:hover {
+      color: var(--teal);
+      background: #eaf0ea;
+    }
+
+    .paper {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 34px 48px 50px;
+    }
+
+    .lesson-head {
+      border-top: 4px solid var(--teal);
+      padding-top: 18px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-weight: 760;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.6vw, 3.0rem);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .title-cn {
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 82ch;
+      font-size: 1.02rem;
+    }
+
+    .source-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 3px 10px;
+      color: #334047;
+      background: #f7faf6;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    section {
+      border-top: 1px solid var(--line);
+      padding-top: 26px;
+      margin-top: 34px;
+      scroll-margin-top: 78px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    h2 .chapter {
+      display: block;
+      color: var(--teal);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--teal);
+      color: #233036;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    h4 {
+      margin: 18px 0 8px;
+      font-size: 0.98rem;
+      color: #28343a;
+    }
+
+    p { margin: 9px 0; }
+
+    ul, ol {
+      margin: 8px 0 12px 1.25rem;
+      padding: 0;
+    }
+
+    li + li { margin-top: 4px; }
+
+    .lead {
+      font-size: 1.03rem;
+      color: #303b42;
+      border-left: 4px solid var(--green);
+      padding: 2px 0 2px 12px;
+      margin: 14px 0 18px;
+      max-width: 82ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .grid > *, .case-grid > *, .glossary > * {
+      min-width: 0;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .note, .card {
+      border: 1px solid var(--line);
+      background: #fbfaf5;
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .note strong, .card strong {
+      color: #233239;
+    }
+
+    .definition {
+      border-left: 4px solid var(--teal);
+      background: #f7faf6;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+
+    .formula {
+      background: #f6f8f4;
+      border: 1px dashed #a9b9ae;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      overflow-x: auto;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .algorithm {
+      margin: 12px 0 16px;
+      background: var(--blue);
+      color: var(--code);
+      border-radius: 6px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+    }
+
+    .algorithm .caption {
+      color: #96b7ba;
+      font-weight: 760;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    pre {
+      margin: 0;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      white-space: pre;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin: 12px 0 16px;
+      background: #fffefa;
+    }
+
+    table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #edf3ef;
+      color: #26343a;
+      font-weight: 760;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .figure {
+      margin: 16px 0 20px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fffefa;
+      overflow-x: auto;
+    }
+
+    .figure figcaption {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 720px;
+    }
+
+    .svg-text {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      fill: #1f2529;
+      font-size: 14px;
+    }
+
+    .svg-small { font-size: 12px; fill: #4d5960; }
+    .svg-title { font-size: 15px; font-weight: 700; fill: #213038; }
+    .node { fill: #fbfaf5; stroke: #26343a; stroke-width: 1.5; }
+    .node-dark { fill: #1f2529; stroke: #1f2529; }
+    .node-red { fill: #b54b4b; stroke: #8f3333; }
+    .nil { fill: #edf0eb; stroke: #5f6a70; stroke-width: 1.2; }
+    .edge { stroke: #26343a; stroke-width: 1.5; fill: none; }
+    .edge-teal { stroke: #287b72; stroke-width: 2; fill: none; }
+    .edge-red { stroke: #a94442; stroke-width: 2; fill: none; }
+    .cell { fill: #f8f8f2; stroke: #4d5960; stroke-width: 1.2; }
+    .cell-on { fill: #dcecea; stroke: #287b72; stroke-width: 1.4; }
+    .cell-free { fill: #f2f0e8; stroke: #a9a99d; stroke-width: 1.2; }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .case {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: #fbfaf5;
+    }
+
+    .case b {
+      display: block;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fbfaf5;
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 720;
+      color: #27343a;
+    }
+
+    details p { margin: 8px 0 0; }
+
+    .glossary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .term-card {
+      border-top: 3px solid var(--teal);
+      background: #fbfaf5;
+      border-radius: 6px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 11px 12px;
+    }
+
+    .term-card h4 {
+      margin: 0 0 5px;
+      color: #1f2f36;
+      font-size: 0.98rem;
+    }
+
+    .term-card p {
+      margin: 5px 0;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: #3d474d;
+    }
+
+    .compact-list li {
+      margin-top: 2px;
+    }
+
+    .stamp {
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .stamp code {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    @media (max-width: 980px) {
+      .shell {
+        display: block;
+        width: min(100% - 24px, 900px);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid var(--line);
+        padding: 8px 0;
+        margin-bottom: 12px;
+        background: rgba(244, 242, 236, 0.96);
+        overflow-x: auto;
+        white-space: nowrap;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+      }
+
+      .toc h2 { display: none; }
+      .toc a { display: inline-flex; margin-right: 0; flex: 0 0 auto; }
+      .paper { padding: 22px 18px 36px; }
+      .title-cn { white-space: normal; }
+      h1 { font-size: 1.78rem; }
+      .grid, .grid.three, .case-grid, .glossary { grid-template-columns: 1fr; }
+      table { min-width: 720px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .shell { display: block; width: 100%; padding: 0; }
+      .toc { display: none; }
+      .paper { box-shadow: none; border: 0; padding: 0; }
+      section { break-inside: avoid; }
+      details { break-inside: avoid; }
+      details[open] { display: block; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <a href="#overview">0. Frame</a>
+      <a href="#dynamic-sets">Dynamic sets</a>
+      <a href="#ch10">Ch.10 Elementary</a>
+      <a href="#ch11">Ch.11 Hash tables</a>
+      <a href="#ch12">Ch.12 BST</a>
+      <a href="#ch13">Ch.13 Red-black</a>
+      <a href="#ch14">Ch.14 Augmenting</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#checks">Closed-book checks</a>
+    </nav>
+
+    <main class="paper">
+      <header class="lesson-head" id="overview">
+        <p class="eyebrow">CLRS 3rd Edition · Part III</p>
+        <h1>Data Structures <span class="title-cn">完整学习讲义</span></h1>
+        <p class="subtitle">
+          覆盖 Ch.10-14。目标是把 <code>dynamic set</code> 的接口、表示、不变量、算法维护和复杂度边界连成一张可复述的图。
+        </p>
+        <div class="source-line">
+          <span class="pill">Source: Introduction to Algorithms, 3rd ed.</span>
+          <span class="pill">Scope: Part III, Ch.10-14</span>
+          <span class="pill">Mode: teach · lecture + self-test</span>
+          <span class="pill">Artifact: single static HTML</span>
+        </div>
+      </header>
+
+      <section id="map">
+        <h2><span class="chapter">Study Map</span>Part III 的主线</h2>
+        <p class="lead">
+          Part III 研究的对象是 <code>dynamic set</code>：集合内容会随操作改变，算法要在查询和修改之间维持某种表示。五章的核心问题很稳定：接口是什么，表示怎样安排，哪些不变量保证正确，代价由哪个参数控制。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chapter</th>
+                <th>Primary structures</th>
+                <th>Controlling idea</th>
+                <th>Cost parameter</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ch.10</td>
+                <td><code>stack</code>, <code>queue</code>, <code>linked list</code>, rooted tree representations</td>
+                <td>用指针、数组下标和哨兵把边界条件压平。</td>
+                <td>数组端点、链长、节点数</td>
+              </tr>
+              <tr>
+                <td>Ch.11</td>
+                <td><code>hash table</code>, <code>chaining</code>, <code>open addressing</code>, <code>perfect hashing</code></td>
+                <td>把 key 映射到 slot，用概率假设控制 collision。</td>
+                <td><code>load factor α = n / m</code></td>
+              </tr>
+              <tr>
+                <td>Ch.12</td>
+                <td><code>binary search tree</code></td>
+                <td>用 <code>binary-search-tree property</code> 支持有序查询。</td>
+                <td><code>height h</code></td>
+              </tr>
+              <tr>
+                <td>Ch.13</td>
+                <td><code>red-black tree</code></td>
+                <td>用颜色和 <code>black-height</code> 限制 BST 的高度。</td>
+                <td><code>lg n</code> worst case</td>
+              </tr>
+              <tr>
+                <td>Ch.14</td>
+                <td><code>order-statistic tree</code>, <code>interval tree</code></td>
+                <td>给红黑树增加局部字段，并证明更新不破坏复杂度。</td>
+                <td>增强字段是否能局部维护</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="dynamic-sets">
+        <h2><span class="chapter">Part III Frame</span>Dynamic sets and dictionaries</h2>
+
+        <div class="definition">
+          <strong><code>dynamic set</code>.</strong>
+          集合元素可以被插入、删除和查询。每个元素通常有一个 <code>key</code>，其余数据称为 <code>satellite data</code>。当操作只关心是否找到某个 key，结构常被称为 <code>dictionary</code>。
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <strong>Query operations</strong>
+            <ul class="compact-list">
+              <li><code>SEARCH(S, k)</code>: 返回 key 为 <code>k</code> 的元素，找不到则返回 <code>NIL</code>。</li>
+              <li><code>MINIMUM(S)</code>, <code>MAXIMUM(S)</code>: 返回最小或最大 key 的元素。</li>
+              <li><code>SUCCESSOR(S, x)</code>, <code>PREDECESSOR(S, x)</code>: 返回按 key 排序后紧邻的元素。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>Modifying operations</strong>
+            <ul class="compact-list">
+              <li><code>INSERT(S, x)</code>: 把元素 <code>x</code> 加入集合。</li>
+              <li><code>DELETE(S, x)</code>: 从集合移除给定元素 <code>x</code>。</li>
+              <li>CLRS 的 <code>DELETE</code> 多数场景接收节点指针。只有 key 时，成本包含一次 <code>SEARCH</code>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Representation, invariant, cost</h3>
+        <p>
+          学这部分时，每个结构都按同一张清单检查：<code>representation</code> 记录数据放在哪里，<code>invariant</code> 说明哪些关系始终成立，操作只允许通过有限的局部修改恢复这些关系。复杂度说明要带条件：hashing 的常数期望依赖随机或均匀假设，BST 的代价依赖 <code>height</code>，red-black tree 给出最坏情况高度保证。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Question</th>
+                <th>What to answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Where is the key stored?</td>
+                <td>数组 slot、链表节点、树节点、或增强字段旁边。</td>
+              </tr>
+              <tr>
+                <td>What relation must remain true?</td>
+                <td>例如 <code>S[1..S.top]</code> 已占用，BST 左小右大，red-black paths 有相同 black count。</td>
+              </tr>
+              <tr>
+                <td>What changes locally?</td>
+                <td>指针重接、slot 探查、rotation、字段重算。</td>
+              </tr>
+              <tr>
+                <td>Which parameter controls cost?</td>
+                <td><code>n</code>, <code>m</code>, <code>α</code>, <code>h</code>, 或 <code>lg n</code>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ch10">
+        <h2><span class="chapter">Chapter 10</span>Elementary Data Structures</h2>
+        <p class="lead">
+          Ch.10 给出后续章节的底层语言：数组如何模拟对象，指针怎样表达相邻关系，哨兵怎样减少边界分支，树怎样用普通节点表示。
+        </p>
+
+        <h3>10.1 Stacks and queues</h3>
+        <div class="grid">
+          <div class="definition">
+            <strong><code>stack</code>.</strong>
+            <code>last-in, first-out</code>。操作名为 <code>STACK-EMPTY</code>, <code>PUSH</code>, <code>POP</code>。数组表示中，元素占据 <code>S[1..S.top]</code>。
+          </div>
+          <div class="definition">
+            <strong><code>queue</code>.</strong>
+            <code>first-in, first-out</code>。操作名为 <code>ENQUEUE</code>, <code>DEQUEUE</code>。数组表示常用 <code>head</code> 指向下一次删除的位置，<code>tail</code> 指向下一次插入的位置。
+          </div>
+        </div>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 360" role="img" aria-label="Stack and circular queue invariants">
+            <defs>
+              <marker id="arrow-sq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="26" y="30" class="svg-title">Stack invariant: occupied segment is S[1..S.top]</text>
+            <g transform="translate(40 62)">
+              <rect x="0" y="0" width="72" height="38" class="cell-on"></rect>
+              <rect x="0" y="38" width="72" height="38" class="cell-on"></rect>
+              <rect x="0" y="76" width="72" height="38" class="cell-on"></rect>
+              <rect x="0" y="114" width="72" height="38" class="cell-on"></rect>
+              <rect x="0" y="152" width="72" height="38" class="cell-free"></rect>
+              <rect x="0" y="190" width="72" height="38" class="cell-free"></rect>
+              <text x="27" y="25" class="svg-text">1</text>
+              <text x="27" y="63" class="svg-text">2</text>
+              <text x="27" y="101" class="svg-text">3</text>
+              <text x="27" y="139" class="svg-text">4</text>
+              <text x="27" y="177" class="svg-small">free</text>
+              <text x="27" y="215" class="svg-small">free</text>
+              <path d="M 165 133 L 78 133" class="edge-teal" marker-end="url(#arrow-sq)"></path>
+              <text x="174" y="139" class="svg-text">S.top = 4</text>
+              <text x="2" y="252" class="svg-small">PUSH writes S[S.top + 1]; POP reads S[S.top] then decrements.</text>
+            </g>
+
+            <text x="380" y="30" class="svg-title">Queue invariant: head = next DEQUEUE, tail = next ENQUEUE</text>
+            <g transform="translate(365 76)">
+              <rect x="0" y="0" width="62" height="44" class="cell-on"></rect>
+              <rect x="62" y="0" width="62" height="44" class="cell-free"></rect>
+              <rect x="124" y="0" width="62" height="44" class="cell-free"></rect>
+              <rect x="186" y="0" width="62" height="44" class="cell-free"></rect>
+              <rect x="248" y="0" width="62" height="44" class="cell-free"></rect>
+              <rect x="310" y="0" width="62" height="44" class="cell-on"></rect>
+              <rect x="372" y="0" width="62" height="44" class="cell-on"></rect>
+              <rect x="434" y="0" width="62" height="44" class="cell-on"></rect>
+              <text x="25" y="28" class="svg-text">1</text>
+              <text x="87" y="28" class="svg-text">2</text>
+              <text x="149" y="28" class="svg-text">3</text>
+              <text x="211" y="28" class="svg-text">4</text>
+              <text x="273" y="28" class="svg-text">5</text>
+              <text x="335" y="28" class="svg-text">6</text>
+              <text x="397" y="28" class="svg-text">7</text>
+              <text x="459" y="28" class="svg-text">8</text>
+              <path d="M 340 102 L 340 50" class="edge-teal" marker-end="url(#arrow-sq)"></path>
+              <text x="301" y="122" class="svg-text">head = 6</text>
+              <path d="M 93 102 L 93 50" class="edge-teal" marker-end="url(#arrow-sq)"></path>
+              <text x="60" y="122" class="svg-text">tail = 2</text>
+              <path d="M 493 64 C 545 95, 35 95, 7 55" class="edge-teal" marker-end="url(#arrow-sq)"></path>
+              <text x="122" y="165" class="svg-small">occupied order: 6, 7, 8, 1; indices wrap modulo array length.</text>
+            </g>
+          </svg>
+          <figcaption>Stack underflow occurs when <code>POP</code> is called on an empty stack; overflow occurs when <code>PUSH</code> has no free slot. Queue overflow/underflow use the same idea with wraparound.</figcaption>
+        </figure>
+
+        <div class="algorithm">
+          <div class="caption">CLRS-style procedures</div>
+<pre>STACK-EMPTY(S)
+    return S.top == 0
+
+PUSH(S, x)
+    if S.top == S.length
+        error "overflow"
+    S.top = S.top + 1
+    S[S.top] = x
+
+POP(S)
+    if STACK-EMPTY(S)
+        error "underflow"
+    S.top = S.top - 1
+    return S[S.top + 1]
+
+ENQUEUE(Q, x)
+    if Q.head == Q.tail + 1 or (Q.head == 1 and Q.tail == Q.length)
+        error "overflow"
+    Q[Q.tail] = x
+    if Q.tail == Q.length
+        Q.tail = 1
+    else
+        Q.tail = Q.tail + 1
+
+DEQUEUE(Q)
+    if Q.head == Q.tail
+        error "underflow"
+    x = Q[Q.head]
+    if Q.head == Q.length
+        Q.head = 1
+    else
+        Q.head = Q.head + 1
+    return x</pre>
+        </div>
+
+        <h3>10.2 Linked lists</h3>
+        <p>
+          <code>linked list</code> 用节点字段表达线性顺序。一个 <code>doubly linked list</code> 节点通常含 <code>key</code>, <code>prev</code>, <code>next</code>。无哨兵时，表头的 <code>prev</code> 与表尾的 <code>next</code> 为 <code>NIL</code>；带 <code>sentinel</code> 的循环双向链表把这些边界指针接到 <code>L.nil</code>。
+        </p>
+        <p>
+          CLRS 同时区分 <code>singly linked list</code> 与 <code>doubly linked list</code>、<code>sorted list</code> 与 <code>unsorted list</code>、<code>circular list</code> 与 ordinary list。复杂度要跟输入条件绑定：持有节点指针时 <code>LIST-DELETE</code> 是 <code>O(1)</code>；只有 key 时，删除前的 <code>LIST-SEARCH</code> 仍是 <code>Θ(n)</code>。
+        </p>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 330" role="img" aria-label="Circular doubly linked list with a sentinel">
+            <defs>
+              <marker id="arrow-list" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+              <marker id="arrow-list-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#a94442"></path>
+              </marker>
+            </defs>
+            <text x="28" y="30" class="svg-title">Circular doubly linked list with sentinel L.nil</text>
+            <g transform="translate(70 78)">
+              <rect x="0" y="54" width="110" height="62" rx="6" class="nil"></rect>
+              <text x="31" y="91" class="svg-text">L.nil</text>
+              <rect x="190" y="54" width="110" height="62" rx="6" class="node"></rect>
+              <text x="226" y="91" class="svg-text">12</text>
+              <rect x="380" y="54" width="110" height="62" rx="6" class="node"></rect>
+              <text x="421" y="91" class="svg-text">7</text>
+              <rect x="570" y="54" width="110" height="62" rx="6" class="node"></rect>
+              <text x="606" y="91" class="svg-text">19</text>
+
+              <path d="M 110 74 L 186 74" class="edge-teal" marker-end="url(#arrow-list)"></path>
+              <path d="M 300 74 L 376 74" class="edge-teal" marker-end="url(#arrow-list)"></path>
+              <path d="M 490 74 L 566 74" class="edge-teal" marker-end="url(#arrow-list)"></path>
+              <path d="M 680 74 C 765 42, 765 12, 55 40 C 14 42, 9 52, 2 65" class="edge-teal" marker-end="url(#arrow-list)"></path>
+              <text x="356" y="31" class="svg-small">next pointers</text>
+
+              <path d="M 190 100 L 114 100" class="edge-red" marker-end="url(#arrow-list-red)"></path>
+              <path d="M 380 100 L 304 100" class="edge-red" marker-end="url(#arrow-list-red)"></path>
+              <path d="M 570 100 L 494 100" class="edge-red" marker-end="url(#arrow-list-red)"></path>
+              <path d="M 0 100 C -35 156, 732 168, 680 109" class="edge-red" marker-end="url(#arrow-list-red)"></path>
+              <text x="356" y="169" class="svg-small">prev pointers</text>
+
+              <rect x="720" y="50" width="112" height="78" rx="6" class="cell-free"></rect>
+              <text x="738" y="78" class="svg-small">empty list:</text>
+              <text x="734" y="101" class="svg-small">L.nil.next = L.nil</text>
+              <text x="734" y="119" class="svg-small">L.nil.prev = L.nil</text>
+            </g>
+          </svg>
+          <figcaption>Sentinel removes special cases for deleting the first or last real node. It does not change asymptotic bounds; it reduces branch logic.</figcaption>
+        </figure>
+
+        <div class="algorithm">
+          <div class="caption">List operations with a sentinel</div>
+<pre>LIST-SEARCH(L, k)
+    x = L.nil.next
+    while x != L.nil and x.key != k
+        x = x.next
+    return x
+
+LIST-INSERT(L, x)
+    x.next = L.nil.next
+    L.nil.next.prev = x
+    L.nil.next = x
+    x.prev = L.nil
+
+LIST-DELETE(L, x)
+    x.prev.next = x.next
+    x.next.prev = x.prev</pre>
+        </div>
+
+        <h3>10.3 Implementing pointers and objects</h3>
+        <p>
+          指针可以由数组下标模拟。对同一批对象建立平行数组 <code>key[i]</code>, <code>next[i]</code>, <code>prev[i]</code>，一个“指针”就是下标 <code>i</code>。未使用对象串成 <code>free list</code>，由 <code>ALLOCATE-OBJECT</code> 取出，由 <code>FREE-OBJECT</code> 放回。
+        </p>
+        <p>
+          <code>multiple-array representation</code> 把每个字段放在独立数组中；<code>single-array representation</code> 把一个对象的多个字段连续放在同一数组块中。二者都用下标模拟 pointer，差别在 cache locality、空间布局和字段寻址方式。
+        </p>
+        <div class="algorithm">
+          <div class="caption">Free-list allocation</div>
+<pre>ALLOCATE-OBJECT()
+    if free == NIL
+        error "out of space"
+    x = free
+    free = next[x]
+    return x
+
+FREE-OBJECT(x)
+    next[x] = free
+    free = x</pre>
+        </div>
+
+        <h3>10.4 Representing rooted trees</h3>
+        <p>
+          二叉树表示通常含 <code>T.root</code>，每个节点含 <code>p</code>, <code>left</code>, <code>right</code>。任意度数的 <code>rooted tree</code> 可以用 <code>left-child, right-sibling representation</code> 存储：<code>left-child</code> 指向第一个孩子，<code>right-sibling</code> 指向同一父节点下的下一个兄弟。
+        </p>
+        <figure class="figure">
+          <svg viewBox="0 0 920 330" role="img" aria-label="Left-child right-sibling representation">
+            <defs>
+              <marker id="arrow-tree10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="30" y="32" class="svg-title">Left-child / right-sibling representation</text>
+            <g transform="translate(70 62)">
+              <circle cx="70" cy="42" r="27" class="node"></circle>
+              <text x="64" y="47" class="svg-text">A</text>
+              <circle cx="36" cy="142" r="27" class="node"></circle>
+              <text x="30" y="147" class="svg-text">B</text>
+              <circle cx="150" cy="142" r="27" class="node"></circle>
+              <text x="144" y="147" class="svg-text">C</text>
+              <circle cx="264" cy="142" r="27" class="node"></circle>
+              <text x="258" y="147" class="svg-text">D</text>
+              <circle cx="120" cy="222" r="27" class="node"></circle>
+              <text x="114" y="227" class="svg-text">E</text>
+              <path d="M 62 69 L 43 113" class="edge"></path>
+              <path d="M 81 68 L 139 116" class="edge"></path>
+              <path d="M 97 60 L 244 122" class="edge"></path>
+              <path d="M 143 168 L 126 196" class="edge"></path>
+            </g>
+            <g transform="translate(358 62)">
+              <rect x="112" y="0" width="104" height="52" rx="6" class="node"></rect>
+              <text x="154" y="31" class="svg-text">A</text>
+              <rect x="52" y="118" width="104" height="52" rx="6" class="node"></rect>
+              <text x="94" y="149" class="svg-text">B</text>
+              <rect x="207" y="118" width="104" height="52" rx="6" class="node"></rect>
+              <text x="249" y="149" class="svg-text">C</text>
+              <rect x="362" y="118" width="104" height="52" rx="6" class="node"></rect>
+              <text x="404" y="149" class="svg-text">D</text>
+              <rect x="192" y="210" width="104" height="52" rx="6" class="node"></rect>
+              <text x="234" y="241" class="svg-text">E</text>
+              <path d="M 145 52 L 102 116" class="edge-teal" marker-end="url(#arrow-tree10)"></path>
+              <text x="0" y="94" class="svg-small">left-child</text>
+              <path d="M 156 144 L 204 144" class="edge-teal" marker-end="url(#arrow-tree10)"></path>
+              <path d="M 311 144 L 359 144" class="edge-teal" marker-end="url(#arrow-tree10)"></path>
+              <text x="177" y="105" class="svg-small">right-sibling links</text>
+              <path d="M 244 170 L 244 207" class="edge-teal" marker-end="url(#arrow-tree10)"></path>
+            </g>
+          </svg>
+          <figcaption>普通树的孩子链被拆成“第一个孩子”和“下一个兄弟”。这让任意度树落到固定字段的节点结构中。</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Operation</th><th>Worst-case cost</th><th>Condition</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>PUSH</code>, <code>POP</code>, <code>ENQUEUE</code>, <code>DEQUEUE</code></td><td><code>O(1)</code></td><td>数组容量足够，边界检查为常数。</td></tr>
+              <tr><td><code>LIST-SEARCH</code></td><td><code>Θ(n)</code></td><td>线性扫描。</td></tr>
+              <tr><td><code>LIST-INSERT</code></td><td><code>O(1)</code></td><td>插入到已知位置或表头。</td></tr>
+              <tr><td><code>LIST-DELETE</code></td><td><code>O(1)</code></td><td>已经持有节点指针；若只有 key，成本包含搜索。</td></tr>
+              <tr><td><code>ALLOCATE-OBJECT</code>, <code>FREE-OBJECT</code></td><td><code>O(1)</code></td><td><code>free list</code> 头部取放。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ch11">
+        <h2><span class="chapter">Chapter 11</span>Hash Tables</h2>
+        <p class="lead">
+          Hashing 用 <code>hash function</code> 把巨大 key space 压到较小的 table。教材把重点放在 collision 的处理方式，以及这些处理方式需要的概率假设。
+        </p>
+
+        <h3>11.1 Direct-address tables</h3>
+        <div class="definition">
+          <strong><code>direct-address table</code>.</strong>
+          当 key universe 为 <code>U = {0, 1, ..., m - 1}</code>，可以用数组 <code>T[0..m-1]</code>，slot <code>k</code> 直接存 key 为 <code>k</code> 的元素。<code>DIRECT-ADDRESS-SEARCH</code>, <code>INSERT</code>, <code>DELETE</code> 都是 <code>O(1)</code>，空间为 <code>Θ(m)</code>。
+        </div>
+        <div class="algorithm">
+          <div class="caption">Direct-address procedures</div>
+<pre>DIRECT-ADDRESS-SEARCH(T, k)
+    return T[k]
+
+DIRECT-ADDRESS-INSERT(T, x)
+    T[x.key] = x
+
+DIRECT-ADDRESS-DELETE(T, x)
+    T[x.key] = NIL</pre>
+        </div>
+
+        <h3>11.2 Hash tables</h3>
+        <p>
+          <code>hash table</code> 处理 <code>|K|</code> 远小于 <code>|U|</code> 的情形，用 <code>h(k)</code> 把 key 映射到 <code>0..m-1</code>。当两个不同 key 落到同一 slot，发生 <code>collision</code>。设表中元素数为 <code>n</code>，slot 数为 <code>m</code>，<code>load factor α = n / m</code>。
+        </p>
+
+        <h4>Collision resolution by chaining</h4>
+        <p>
+          <code>chaining</code> 在每个 slot 后面挂一个 linked list。若 hash function 满足 <code>simple uniform hashing</code> 的近似假设，每个 key 等可能落到任意 slot，且相互独立，则平均链长由 <code>α</code> 控制。
+        </p>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 350" role="img" aria-label="Hash table with chaining using h(k)=k mod 7">
+            <defs>
+              <marker id="arrow-hash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="28" y="32" class="svg-title">Chaining with h(k) = k mod 7</text>
+            <g transform="translate(60 60)">
+              <g>
+                <rect x="0" y="0" width="78" height="34" class="cell"></rect><text x="28" y="22" class="svg-text">0</text>
+                <rect x="0" y="34" width="78" height="34" class="cell"></rect><text x="28" y="56" class="svg-text">1</text>
+                <rect x="0" y="68" width="78" height="34" class="cell"></rect><text x="28" y="90" class="svg-text">2</text>
+                <rect x="0" y="102" width="78" height="34" class="cell"></rect><text x="28" y="124" class="svg-text">3</text>
+                <rect x="0" y="136" width="78" height="34" class="cell"></rect><text x="28" y="158" class="svg-text">4</text>
+                <rect x="0" y="170" width="78" height="34" class="cell"></rect><text x="28" y="192" class="svg-text">5</text>
+                <rect x="0" y="204" width="78" height="34" class="cell"></rect><text x="28" y="226" class="svg-text">6</text>
+              </g>
+
+              <path d="M 78 17 L 132 17" class="edge-teal" marker-end="url(#arrow-hash)"></path>
+              <rect x="136" y="0" width="76" height="40" rx="6" class="node"></rect><text x="160" y="25" class="svg-text">28</text>
+              <text x="230" y="23" class="svg-small">28 mod 7 = 0</text>
+
+              <path d="M 78 85 L 132 85" class="edge-teal" marker-end="url(#arrow-hash)"></path>
+              <rect x="136" y="65" width="76" height="40" rx="6" class="node"></rect><text x="164" y="90" class="svg-text">9</text>
+              <text x="230" y="91" class="svg-small">9 mod 7 = 2</text>
+
+              <path d="M 78 187 L 132 187" class="edge-teal" marker-end="url(#arrow-hash)"></path>
+              <rect x="136" y="167" width="76" height="40" rx="6" class="node"></rect><text x="164" y="192" class="svg-text">5</text>
+              <path d="M 212 187 L 266 187" class="edge-teal" marker-end="url(#arrow-hash)"></path>
+              <rect x="270" y="167" width="76" height="40" rx="6" class="node"></rect><text x="294" y="192" class="svg-text">19</text>
+              <path d="M 346 187 L 400 187" class="edge-teal" marker-end="url(#arrow-hash)"></path>
+              <rect x="404" y="167" width="76" height="40" rx="6" class="node"></rect><text x="428" y="192" class="svg-text">33</text>
+              <text x="500" y="193" class="svg-small">5, 19, 33 all map to slot 5</text>
+
+              <text x="138" y="270" class="svg-small">Empty slots hold NIL. A failed search scans one chain only.</text>
+            </g>
+          </svg>
+          <figcaption>每条链只含同一 hash slot 的 key。这里没有把 key 5 放到 slot 0，因为 <code>5 mod 7 = 5</code>。</figcaption>
+        </figure>
+
+        <div class="algorithm">
+          <div class="caption">Chained hash table procedures</div>
+<pre>CHAINED-HASH-INSERT(T, x)
+    insert x at the head of list T[h(x.key)]
+
+CHAINED-HASH-SEARCH(T, k)
+    search for an element with key k in list T[h(k)]
+
+CHAINED-HASH-DELETE(T, x)
+    delete x from the list T[h(x.key)]</pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Statement</th><th>Meaning in this lesson</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Theorem 11.1</code></td><td>Under <code>simple uniform hashing</code>, unsuccessful search in chaining takes expected <code>Θ(1 + α)</code>.</td></tr>
+              <tr><td><code>Theorem 11.2</code></td><td>Under the same assumption, successful search in chaining takes expected <code>Θ(1 + α)</code>.</td></tr>
+              <tr><td><code>Theorem 11.3</code>, <code>Corollary 11.4</code></td><td><code>universal hashing</code> controls expected chain length even when keys are chosen adversarially before the random hash function is selected.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>11.3 Hash functions</h3>
+        <p>
+          CLRS 将 key 解释成 natural number，并讨论如何让 regular input patterns 分散到 slots。实际系统会把字符串或复合对象编码成整数，接入 division method、multiplication method 或 universal hashing 的工程变体。
+        </p>
+        <div class="grid">
+          <div class="card">
+            <strong>Division method</strong>
+            <div class="formula">h(k) = k mod m</div>
+            <p>通常避开明显和输入模式共振的 <code>m</code>。教材建议常用不太接近 2 的幂的 prime。</p>
+          </div>
+          <div class="card">
+            <strong>Multiplication method</strong>
+            <div class="formula">h(k) = floor(m (kA mod 1)), 0 &lt; A &lt; 1</div>
+            <p>取 <code>kA</code> 的小数部分，并缩放到 table size。</p>
+          </div>
+        </div>
+        <div class="definition">
+          <strong><code>universal hashing</code>.</strong>
+          从一族 hash functions 中随机选择一个。若任意不同 key <code>k</code>, <code>l</code> 发生 <code>h(k) = h(l)</code> 的函数数量至多为总函数数的 <code>1 / m</code>，这族函数称为 <code>universal</code>。
+        </div>
+        <div class="formula">h_ab(k) = ((a k + b) mod p) mod m,  where p is prime and k &lt; p</div>
+
+        <h3>11.4 Open addressing</h3>
+        <p>
+          <code>open addressing</code> 把所有元素都放在 table 本身，额外链表消失，<code>α ≤ 1</code>。每个 key 有一条 <code>probe sequence</code>：<code>h(k, 0), h(k, 1), ..., h(k, m-1)</code>。插入沿序列寻找空槽，搜索沿序列寻找 key 或空槽。
+        </p>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 300" role="img" aria-label="Open addressing probe sequence">
+            <defs>
+              <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="28" y="32" class="svg-title">Open addressing: probe sequence h(k, i)</text>
+            <g transform="translate(54 82)">
+              <rect x="0" y="0" width="70" height="46" class="cell-on"></rect><text x="24" y="29" class="svg-text">0</text>
+              <rect x="70" y="0" width="70" height="46" class="cell-on"></rect><text x="94" y="29" class="svg-text">1</text>
+              <rect x="140" y="0" width="70" height="46" class="cell-free"></rect><text x="164" y="29" class="svg-text">2</text>
+              <rect x="210" y="0" width="70" height="46" class="cell-on"></rect><text x="234" y="29" class="svg-text">3</text>
+              <rect x="280" y="0" width="70" height="46" class="cell-free"></rect><text x="304" y="29" class="svg-text">4</text>
+              <rect x="350" y="0" width="70" height="46" class="cell-on"></rect><text x="374" y="29" class="svg-text">5</text>
+              <rect x="420" y="0" width="70" height="46" class="cell-free"></rect><text x="444" y="29" class="svg-text">6</text>
+              <path d="M 36 118 C 64 78, 64 56, 36 49" class="edge-teal" marker-end="url(#arrow-open)"></path>
+              <path d="M 176 118 C 195 82, 195 56, 176 49" class="edge-teal" marker-end="url(#arrow-open)"></path>
+              <text x="0" y="145" class="svg-small">Example sequence for key k: h(k,0)=0 occupied, h(k,1)=2 empty, insertion stops at slot 2.</text>
+              <text x="0" y="172" class="svg-small">Deletion usually needs a DELETED marker; setting a slot to NIL can break later searches.</text>
+            </g>
+          </svg>
+          <figcaption><code>linear probing</code> can suffer <code>primary clustering</code>; <code>quadratic probing</code> can suffer <code>secondary clustering</code>. <code>double hashing</code> usually gives better probe dispersion.</figcaption>
+        </figure>
+
+        <div class="algorithm">
+          <div class="caption">Open-address procedures</div>
+<pre>HASH-INSERT(T, k)
+    i = 0
+    repeat
+        j = h(k, i)
+        if T[j] == NIL or T[j] == DELETED
+            T[j] = k
+            return j
+        i = i + 1
+    until i == m
+    error "hash table overflow"
+
+HASH-SEARCH(T, k)
+    i = 0
+    repeat
+        j = h(k, i)
+        if T[j] == k
+            return j
+        i = i + 1
+    until T[j] == NIL or i == m
+    return NIL
+
+HASH-DELETE(T, k)
+    j = HASH-SEARCH(T, k)
+    if j != NIL
+        T[j] = DELETED</pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Open addressing bound</th><th>Assumption</th><th>Expected probes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Theorem 11.6</code> unsuccessful search</td><td><code>uniform hashing</code></td><td>at most <code>1 / (1 - α)</code></td></tr>
+              <tr><td><code>Corollary 11.7</code> insertion</td><td>same, with a free slot</td><td>at most <code>1 / (1 - α)</code></td></tr>
+              <tr><td><code>Theorem 11.8</code> successful search</td><td>same</td><td>at most <code>(1 / α) ln(1 / (1 - α))</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>11.5 Perfect hashing</h3>
+        <p>
+          <code>perfect hashing</code> 面向 static set。第一层 hash 把 key 分到 buckets，第二层为每个 bucket 选择新的 universal hash function，并分配 <code>m_j = n_j^2</code> 个 slots。若第二层无 collision，查询只做两次 hash 和一次 table access。
+        </p>
+        <ol class="compact-list">
+          <li>Choose a first-level universal hash function into <code>m = n</code> buckets.</li>
+          <li>For bucket <code>j</code> with <code>n_j</code> keys, allocate <code>m_j = n_j^2</code> secondary slots.</li>
+          <li>Retry the secondary hash function for bucket <code>j</code> until that bucket has no collision.</li>
+          <li>Retry the first-level function if total secondary storage is too large.</li>
+        </ol>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Perfect hashing result</th><th>Content to remember</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Theorem 11.9</code></td><td>For a bucket with <code>n_j</code> keys and secondary size <code>m_j = n_j^2</code>, a random universal hash function has low collision probability.</td></tr>
+              <tr><td><code>Theorem 11.10</code></td><td>With first-level size <code>m = n</code>, the expected sum of squared bucket sizes is below a constant multiple of <code>n</code>.</td></tr>
+              <tr><td><code>Corollary 11.11</code>, <code>Corollary 11.12</code></td><td>Random choices can be retried until the total secondary storage is linear and every secondary table is collision-free.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 330" role="img" aria-label="Two-level perfect hashing">
+            <defs>
+              <marker id="arrow-perfect" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="28" y="32" class="svg-title">Perfect hashing: first-level buckets, collision-free second level</text>
+            <g transform="translate(64 70)">
+              <rect x="0" y="0" width="72" height="34" class="cell"></rect><text x="28" y="22" class="svg-text">0</text>
+              <rect x="0" y="34" width="72" height="34" class="cell"></rect><text x="28" y="56" class="svg-text">1</text>
+              <rect x="0" y="68" width="72" height="34" class="cell-on"></rect><text x="28" y="90" class="svg-text">2</text>
+              <rect x="0" y="102" width="72" height="34" class="cell"></rect><text x="28" y="124" class="svg-text">3</text>
+              <path d="M 72 85 L 148 85" class="edge-teal" marker-end="url(#arrow-perfect)"></path>
+              <rect x="154" y="43" width="96" height="84" rx="6" class="node"></rect>
+              <text x="174" y="72" class="svg-text">n_j = 3</text>
+              <text x="170" y="96" class="svg-small">m_j = 9</text>
+              <path d="M 250 85 L 316 85" class="edge-teal" marker-end="url(#arrow-perfect)"></path>
+              <g transform="translate(330 14)">
+                <rect x="0" y="0" width="54" height="36" class="cell-free"></rect><text x="20" y="23" class="svg-small">0</text>
+                <rect x="54" y="0" width="54" height="36" class="cell-on"></rect><text x="72" y="23" class="svg-text">k1</text>
+                <rect x="108" y="0" width="54" height="36" class="cell-free"></rect><text x="128" y="23" class="svg-small">2</text>
+                <rect x="0" y="36" width="54" height="36" class="cell-on"></rect><text x="18" y="59" class="svg-text">k2</text>
+                <rect x="54" y="36" width="54" height="36" class="cell-free"></rect><text x="74" y="59" class="svg-small">4</text>
+                <rect x="108" y="36" width="54" height="36" class="cell-free"></rect><text x="128" y="59" class="svg-small">5</text>
+                <rect x="0" y="72" width="54" height="36" class="cell-free"></rect><text x="20" y="95" class="svg-small">6</text>
+                <rect x="54" y="72" width="54" height="36" class="cell-on"></rect><text x="72" y="95" class="svg-text">k3</text>
+                <rect x="108" y="72" width="54" height="36" class="cell-free"></rect><text x="128" y="95" class="svg-small">8</text>
+              </g>
+              <text x="330" y="145" class="svg-small">3 x 3 secondary table: each stored key occupies a distinct slot.</text>
+              <text x="0" y="208" class="svg-small">CLRS results: expected total secondary storage is O(n); with a good random choice it is below a constant multiple of n.</text>
+            </g>
+          </svg>
+          <figcaption>Perfect hashing trades rebuild-time random choice for worst-case <code>O(1)</code> lookup on a fixed key set.</figcaption>
+        </figure>
+      </section>
+
+      <section id="ch12">
+        <h2><span class="chapter">Chapter 12</span>Binary Search Trees</h2>
+        <p class="lead">
+          BST 的每个操作沿一条从 root 到 leaf 的路径走，代价是 <code>O(h)</code>。当树退化成链，<code>h = n - 1</code>；当树较平衡，<code>h = Θ(lg n)</code>。
+        </p>
+
+        <h3>12.1 What is a binary search tree?</h3>
+        <div class="definition">
+          <strong><code>binary-search-tree property</code>.</strong>
+          对任一节点 <code>x</code>，其 left subtree 中所有 key 不大于 <code>x.key</code>，其 right subtree 中所有 key 不小于 <code>x.key</code>。由此，<code>inorder tree walk</code> 输出非降序 keys。
+        </div>
+        <p>
+          CLRS 的 BST 节点通常含 <code>key</code>, <code>left</code>, <code>right</code>, <code>p</code>。重复 key 可以统一放在左侧或右侧；只要插入、搜索和遍历采用同一约定，<code>binary-search-tree property</code> 仍能支撑查询路径和 <code>inorder tree walk</code>。
+        </p>
+
+        <div class="algorithm">
+          <div class="caption">Core BST procedures</div>
+<pre>TREE-SEARCH(x, k)
+    if x == NIL or k == x.key
+        return x
+    if k &lt; x.key
+        return TREE-SEARCH(x.left, k)
+    else
+        return TREE-SEARCH(x.right, k)
+
+ITERATIVE-TREE-SEARCH(x, k)
+    while x != NIL and k != x.key
+        if k &lt; x.key
+            x = x.left
+        else
+            x = x.right
+    return x
+
+TREE-MINIMUM(x)
+    while x.left != NIL
+        x = x.left
+    return x
+
+TREE-MAXIMUM(x)
+    while x.right != NIL
+        x = x.right
+    return x
+
+TREE-SUCCESSOR(x)
+    if x.right != NIL
+        return TREE-MINIMUM(x.right)
+    y = x.p
+    while y != NIL and x == y.right
+        x = y
+        y = y.p
+    return y</pre>
+        </div>
+
+        <h3>12.2 Querying a binary search tree</h3>
+        <p>
+          <code>SEARCH</code>, <code>MINIMUM</code>, <code>MAXIMUM</code>, <code>SUCCESSOR</code>, <code>PREDECESSOR</code> 都只沿树的一条路径移动。<code>SUCCESSOR</code> 有 right subtree 时取其中的 minimum node；没有 right subtree 时向上找第一个把当前节点放在其 left subtree 的 <code>ancestor</code>。
+        </p>
+        <figure class="figure">
+          <svg viewBox="0 0 920 360" role="img" aria-label="Binary search tree query path and inorder order">
+            <defs>
+              <marker id="arrow-bst" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="28" y="32" class="svg-title">BST search path for k = 13</text>
+            <g transform="translate(120 50)">
+              <circle cx="240" cy="40" r="28" class="node"></circle><text x="232" y="46" class="svg-text">15</text>
+              <circle cx="120" cy="132" r="28" class="node"></circle><text x="113" y="138" class="svg-text">6</text>
+              <circle cx="360" cy="132" r="28" class="node"></circle><text x="352" y="138" class="svg-text">18</text>
+              <circle cx="60" cy="224" r="28" class="node"></circle><text x="53" y="230" class="svg-text">3</text>
+              <circle cx="180" cy="224" r="28" class="node"></circle><text x="172" y="230" class="svg-text">13</text>
+              <circle cx="300" cy="224" r="28" class="node"></circle><text x="292" y="230" class="svg-text">17</text>
+              <circle cx="420" cy="224" r="28" class="node"></circle><text x="412" y="230" class="svg-text">20</text>
+              <path d="M 220 60 L 140 112" class="edge"></path>
+              <path d="M 260 60 L 340 112" class="edge"></path>
+              <path d="M 104 154 L 76 201" class="edge"></path>
+              <path d="M 136 154 L 164 201" class="edge"></path>
+              <path d="M 344 154 L 316 201" class="edge"></path>
+              <path d="M 376 154 L 404 201" class="edge"></path>
+              <path d="M 236 72 L 138 116" class="edge-teal" marker-end="url(#arrow-bst)"></path>
+              <path d="M 136 158 L 166 198" class="edge-teal" marker-end="url(#arrow-bst)"></path>
+              <text x="500" y="86" class="svg-small">13 &lt; 15: go left</text>
+              <text x="500" y="126" class="svg-small">13 &gt; 6: go right</text>
+              <text x="500" y="166" class="svg-small">found 13</text>
+              <text x="20" y="300" class="svg-small">INORDER-TREE-WALK visits: 3, 6, 13, 15, 17, 18, 20.</text>
+            </g>
+          </svg>
+          <figcaption><code>Theorem 12.1</code>: inorder traversal of an <code>n</code>-node subtree takes <code>Θ(n)</code>. Query operations in <code>Theorem 12.2</code> take <code>O(h)</code>.</figcaption>
+        </figure>
+
+        <h3>12.3 Insertion and deletion</h3>
+        <p>
+          <code>TREE-INSERT</code> 像失败的 search 一样向下走，找到 <code>NIL</code> 位置后接入新节点。<code>TRANSPLANT(T, u, v)</code> 用 subtree <code>v</code> 替换 subtree <code>u</code> 在父节点中的位置，是 <code>TREE-DELETE</code> 的指针工具。
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Delete case for <code>z</code></th><th>Pointer action</th><th>Why it works</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>z.left == NIL</code></td><td><code>TRANSPLANT(T, z, z.right)</code></td><td>Right subtree already belongs in <code>z</code>'s old position.</td></tr>
+              <tr><td><code>z.right == NIL</code></td><td><code>TRANSPLANT(T, z, z.left)</code></td><td>Left subtree already belongs in <code>z</code>'s old position.</td></tr>
+              <tr><td>Two children</td><td>Move <code>y = TREE-MINIMUM(z.right)</code> to <code>z</code>'s position.</td><td><code>y</code> has no left child and all keys stay in inorder order.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="algorithm">
+          <div class="caption">TRANSPLANT and the two-child delete case</div>
+<pre>TRANSPLANT(T, u, v)
+    if u.p == NIL
+        T.root = v
+    else if u == u.p.left
+        u.p.left = v
+    else
+        u.p.right = v
+    if v != NIL
+        v.p = u.p
+
+TREE-DELETE(T, z)
+    if z.left == NIL
+        TRANSPLANT(T, z, z.right)
+    else if z.right == NIL
+        TRANSPLANT(T, z, z.left)
+    else
+        y = TREE-MINIMUM(z.right)
+        if y.p != z
+            TRANSPLANT(T, y, y.right)
+            y.right = z.right
+            y.right.p = y
+        TRANSPLANT(T, z, y)
+        y.left = z.left
+        y.left.p = y</pre>
+        </div>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 440" role="img" aria-label="BST delete with successor transplant before and after">
+            <defs>
+              <marker id="arrow-del" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="28" y="32" class="svg-title">Deleting z with two children: successor y = TREE-MINIMUM(z.right)</text>
+            <g transform="translate(70 62)">
+              <text x="130" y="14" class="svg-small">Before</text>
+              <circle cx="160" cy="48" r="28" class="node"></circle><text x="146" y="54" class="svg-text">15 z</text>
+              <circle cx="76" cy="140" r="28" class="node"></circle><text x="70" y="146" class="svg-text">6</text>
+              <circle cx="250" cy="140" r="28" class="node"></circle><text x="242" y="146" class="svg-text">20</text>
+              <circle cx="202" cy="232" r="28" class="node"></circle><text x="187" y="238" class="svg-text">17 y</text>
+              <circle cx="258" cy="312" r="28" class="node"></circle><text x="250" y="318" class="svg-text">18</text>
+              <path d="M 141 69 L 94 118" class="edge"></path>
+              <path d="M 181 69 L 232 118" class="edge"></path>
+              <path d="M 238 165 L 214 206" class="edge"></path>
+              <path d="M 216 255 L 246 287" class="edge"></path>
+              <path d="M 245 168 L 210 206" class="edge-teal" marker-end="url(#arrow-del)"></path>
+              <text x="25" y="352" class="svg-small">y has no left child because it is the minimum of z.right.</text>
+            </g>
+            <g transform="translate(520 62)">
+              <text x="135" y="14" class="svg-small">After</text>
+              <circle cx="160" cy="48" r="28" class="node"></circle><text x="153" y="54" class="svg-text">17</text>
+              <circle cx="76" cy="140" r="28" class="node"></circle><text x="70" y="146" class="svg-text">6</text>
+              <circle cx="250" cy="140" r="28" class="node"></circle><text x="242" y="146" class="svg-text">20</text>
+              <circle cx="202" cy="232" r="28" class="node"></circle><text x="194" y="238" class="svg-text">18</text>
+              <path d="M 141 69 L 94 118" class="edge"></path>
+              <path d="M 181 69 L 232 118" class="edge"></path>
+              <path d="M 238 165 L 214 206" class="edge"></path>
+              <text x="10" y="310" class="svg-small">TRANSPLANT(y, y.right), then y takes z's old position.</text>
+            </g>
+          </svg>
+          <figcaption><code>Theorem 12.3</code>: <code>INSERT</code> and <code>DELETE</code> run in <code>O(h)</code>. The successor splice is still one downward path plus constant pointer repairs.</figcaption>
+        </figure>
+
+        <h3>12.4 Randomly built binary search trees</h3>
+        <p>
+          同一组 keys 可以形成很高或很矮的 BST。按已排序顺序插入会得到高度 <code>n - 1</code> 的链。<code>randomly built binary search tree</code> 指把输入 keys 按随机排列依次插入空树；CLRS <code>Theorem 12.4</code> 给出结论：这种树的期望高度为 <code>O(lg n)</code>。这个结论解释了普通 BST 在随机输入上常见的好表现，也说明它缺少最坏情况承诺。
+        </p>
+      </section>
+
+      <section id="ch13">
+        <h2><span class="chapter">Chapter 13</span>Red-Black Trees</h2>
+        <p class="lead">
+          Red-black tree 是带颜色的 BST。颜色的作用是限制任意 root-to-leaf 路径的长度差距，使 <code>SEARCH</code>, <code>INSERT</code>, <code>DELETE</code> 的最坏情况都保持 <code>O(lg n)</code>。
+        </p>
+
+        <h3>13.1 Properties of red-black trees</h3>
+        <ol>
+          <li>Every node is either red or black.</li>
+          <li>The root is black.</li>
+          <li>Every leaf <code>NIL</code> is black.</li>
+          <li>If a node is red, then both its children are black.</li>
+          <li>For each node, all simple paths from the node to descendant leaves contain the same number of black nodes.</li>
+        </ol>
+        <p>
+          CLRS 用一个全局 sentinel <code>T.nil</code> 表示所有 leaves。<code>black-height bh(x)</code> 是从 <code>x</code> 到 descendant leaf 的路径上 black nodes 的数量，不包括 <code>x</code> 本身。<code>Lemma 13.1</code>：有 <code>n</code> 个 internal nodes 的 red-black tree 高度最多 <code>2 lg(n + 1)</code>。
+        </p>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 360" role="img" aria-label="Red-black tree properties">
+            <text x="28" y="32" class="svg-title">Red-black properties: black root, black NIL leaves, no red-red edge</text>
+            <g transform="translate(110 56)">
+              <circle cx="300" cy="36" r="28" class="node-dark"></circle><text x="292" y="42" fill="#fff" font-family="Consolas" font-size="14">11</text>
+              <circle cx="190" cy="124" r="28" class="node-red"></circle><text x="182" y="130" fill="#fff" font-family="Consolas" font-size="14">7</text>
+              <circle cx="410" cy="124" r="28" class="node-dark"></circle><text x="402" y="130" fill="#fff" font-family="Consolas" font-size="14">18</text>
+              <circle cx="130" cy="214" r="28" class="node-dark"></circle><text x="122" y="220" fill="#fff" font-family="Consolas" font-size="14">3</text>
+              <circle cx="250" cy="214" r="28" class="node-dark"></circle><text x="242" y="220" fill="#fff" font-family="Consolas" font-size="14">9</text>
+              <circle cx="360" cy="214" r="28" class="node-red"></circle><text x="352" y="220" fill="#fff" font-family="Consolas" font-size="14">14</text>
+              <circle cx="480" cy="214" r="28" class="node-red"></circle><text x="472" y="220" fill="#fff" font-family="Consolas" font-size="14">22</text>
+              <path d="M 279 55 L 211 106" class="edge"></path>
+              <path d="M 321 55 L 389 106" class="edge"></path>
+              <path d="M 174 147 L 146 191" class="edge"></path>
+              <path d="M 206 147 L 234 191" class="edge"></path>
+              <path d="M 394 147 L 374 190" class="edge"></path>
+              <path d="M 426 147 L 464 190" class="edge"></path>
+              <rect x="88" y="274" width="58" height="30" rx="4" class="nil"></rect><text x="104" y="294" class="svg-small">NIL</text>
+              <rect x="152" y="274" width="58" height="30" rx="4" class="nil"></rect><text x="168" y="294" class="svg-small">NIL</text>
+              <rect x="220" y="274" width="58" height="30" rx="4" class="nil"></rect><text x="236" y="294" class="svg-small">NIL</text>
+              <rect x="284" y="274" width="58" height="30" rx="4" class="nil"></rect><text x="300" y="294" class="svg-small">NIL</text>
+              <rect x="332" y="274" width="58" height="30" rx="4" class="nil"></rect><text x="348" y="294" class="svg-small">NIL</text>
+              <rect x="396" y="274" width="58" height="30" rx="4" class="nil"></rect><text x="412" y="294" class="svg-small">NIL</text>
+              <rect x="460" y="274" width="58" height="30" rx="4" class="nil"></rect><text x="476" y="294" class="svg-small">NIL</text>
+              <rect x="524" y="274" width="58" height="30" rx="4" class="nil"></rect><text x="540" y="294" class="svg-small">NIL</text>
+              <text x="600" y="92" class="svg-small">All NIL leaves are black.</text>
+              <text x="600" y="125" class="svg-small">A red node has black children.</text>
+              <text x="600" y="158" class="svg-small">Equal black count controls height.</text>
+            </g>
+          </svg>
+          <figcaption><code>internal node</code> 指普通存 key 的节点；<code>leaf</code> 在本章指黑色 sentinel <code>NIL</code>。</figcaption>
+        </figure>
+
+        <h3>13.2 Rotations</h3>
+        <p>
+          <code>LEFT-ROTATE</code> 与 <code>RIGHT-ROTATE</code> 只改常数个指针，保留 inorder key order。红黑树的修复过程靠 rotation 改变局部形状，靠 recoloring 恢复颜色不变量。
+        </p>
+        <div class="algorithm">
+          <div class="caption">LEFT-ROTATE pointer writes</div>
+<pre>LEFT-ROTATE(T, x)
+    y = x.right
+    x.right = y.left
+    if y.left != T.nil
+        y.left.p = x
+    y.p = x.p
+    if x.p == T.nil
+        T.root = y
+    else if x == x.p.left
+        x.p.left = y
+    else
+        x.p.right = y
+    y.left = x
+    x.p = y</pre>
+        </div>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 390" role="img" aria-label="Left rotation pointer changes">
+            <defs>
+              <marker id="arrow-rot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="28" y="32" class="svg-title">LEFT-ROTATE(T, x): beta moves from y.left to x.right</text>
+            <g transform="translate(80 68)">
+              <text x="150" y="14" class="svg-small">Before</text>
+              <circle cx="180" cy="48" r="27" class="node"></circle><text x="174" y="54" class="svg-text">x</text>
+              <circle cx="88" cy="146" r="25" class="node"></circle><text x="82" y="152" class="svg-text">A</text>
+              <circle cx="286" cy="146" r="27" class="node"></circle><text x="280" y="152" class="svg-text">y</text>
+              <circle cx="220" cy="242" r="25" class="node"></circle><text x="202" y="248" class="svg-text">beta</text>
+              <circle cx="354" cy="242" r="25" class="node"></circle><text x="348" y="248" class="svg-text">C</text>
+              <path d="M 162 69 L 106 125" class="edge"></path>
+              <path d="M 199 70 L 266 124" class="edge-teal" marker-end="url(#arrow-rot)"></path>
+              <path d="M 270 169 L 235 222" class="edge"></path>
+              <path d="M 303 169 L 339 222" class="edge"></path>
+              <text x="152" y="306" class="svg-small">p.child = x</text>
+            </g>
+            <g transform="translate(520 68)">
+              <text x="150" y="14" class="svg-small">After</text>
+              <circle cx="180" cy="48" r="27" class="node"></circle><text x="174" y="54" class="svg-text">y</text>
+              <circle cx="88" cy="146" r="27" class="node"></circle><text x="82" y="152" class="svg-text">x</text>
+              <circle cx="286" cy="146" r="25" class="node"></circle><text x="280" y="152" class="svg-text">C</text>
+              <circle cx="32" cy="242" r="25" class="node"></circle><text x="26" y="248" class="svg-text">A</text>
+              <circle cx="144" cy="242" r="25" class="node"></circle><text x="126" y="248" class="svg-text">beta</text>
+              <path d="M 162 69 L 106 125" class="edge-teal" marker-end="url(#arrow-rot)"></path>
+              <path d="M 199 70 L 268 124" class="edge"></path>
+              <path d="M 73 169 L 47 221" class="edge"></path>
+              <path d="M 104 170 L 133 221" class="edge-teal" marker-end="url(#arrow-rot)"></path>
+              <text x="118" y="306" class="svg-small">p.child = y; y.left = x; x.right = beta</text>
+            </g>
+          </svg>
+          <figcaption>The inorder order remains <code>A, x, beta, y, C</code>. If <code>beta != T.nil</code>, its parent becomes <code>x</code>.</figcaption>
+        </figure>
+
+        <h3>13.3 Insertion</h3>
+        <p>
+          <code>RB-INSERT</code> 按 BST insert 接入新节点，把新节点染红，交给 <code>RB-INSERT-FIXUP</code> 修复红红冲突。循环的核心变量是 <code>z</code>，它的 parent 为 red 时才可能违反 red-black property 4。插入最多执行两次 rotations。
+        </p>
+        <div class="algorithm">
+          <div class="caption">RB-INSERT outline</div>
+<pre>RB-INSERT(T, z)
+    insert z as in an ordinary binary search tree
+    z.left = T.nil
+    z.right = T.nil
+    z.color = RED
+    RB-INSERT-FIXUP(T, z)</pre>
+        </div>
+
+        <div class="case-grid">
+          <div class="case">
+            <b>Insert Case 1: red uncle</b>
+            <p><code>z.p</code> and uncle <code>y</code> are red. Recolor parent and uncle black, grandparent red, then move <code>z</code> upward.</p>
+          </div>
+          <div class="case">
+            <b>Insert Case 2: triangle</b>
+            <p><code>z</code> is an inner child. Rotate at parent to transform the local shape into Case 3.</p>
+          </div>
+          <div class="case">
+            <b>Insert Case 3: line</b>
+            <p>Recolor parent black, grandparent red, then rotate at grandparent. The red-red violation disappears locally.</p>
+          </div>
+          <div class="case">
+            <b>Mirror cases</b>
+            <p>Left and right are exchanged. The invariant reasoning is identical because BST order is symmetric.</p>
+          </div>
+        </div>
+
+        <h3>13.4 Deletion</h3>
+        <p>
+          <code>RB-DELETE</code> 执行 BST delete 的结构替换，并记录实际移走节点的原颜色 <code>y-original-color</code>。若移走的是 black node，替代位置 <code>x</code> 少了一份 black contribution，CLRS 用 <code>extra black</code> 追踪；<code>RB-DELETE-FIXUP</code> 围绕 sibling <code>w</code> 的颜色和 nephews 的颜色恢复五条性质。删除最多执行三次 rotations。
+        </p>
+        <div class="algorithm">
+          <div class="caption">RB-DELETE bookkeeping</div>
+<pre>RB-DELETE(T, z)
+    y = z
+    y-original-color = y.color
+    if z.left == T.nil
+        x = z.right
+        RB-TRANSPLANT(T, z, z.right)
+    else if z.right == T.nil
+        x = z.left
+        RB-TRANSPLANT(T, z, z.left)
+    else
+        y = TREE-MINIMUM(z.right)
+        y-original-color = y.color
+        x = y.right
+        splice y into z's old position
+    if y-original-color == BLACK
+        RB-DELETE-FIXUP(T, x)</pre>
+        </div>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 430" role="img" aria-label="Red-black insert and delete fixup case sketches">
+            <defs>
+              <marker id="arrow-rb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="28" y="32" class="svg-title">Fixup sketches: colors and rotations restore red-black properties</text>
+            <g transform="translate(42 70)">
+              <text x="0" y="14" class="svg-small">RB-INSERT-FIXUP</text>
+              <rect x="0" y="18" width="190" height="100" rx="6" class="cell-free"></rect>
+              <circle cx="95" cy="45" r="18" class="node-dark"></circle><text x="90" y="50" fill="#fff" font-family="Consolas" font-size="12">g</text>
+              <circle cx="55" cy="88" r="17" class="node-red"></circle><text x="50" y="93" fill="#fff" font-family="Consolas" font-size="12">p</text>
+              <circle cx="135" cy="88" r="17" class="node-red"></circle><text x="130" y="93" fill="#fff" font-family="Consolas" font-size="12">u</text>
+              <text x="20" y="143" class="svg-small">Case 1: recolor, move up</text>
+
+              <rect x="230" y="18" width="190" height="100" rx="6" class="cell-free"></rect>
+              <circle cx="315" cy="45" r="18" class="node-dark"></circle><text x="310" y="50" fill="#fff" font-family="Consolas" font-size="12">g</text>
+              <circle cx="275" cy="88" r="17" class="node-red"></circle><text x="270" y="93" fill="#fff" font-family="Consolas" font-size="12">p</text>
+              <circle cx="300" cy="112" r="15" class="node-red"></circle><text x="295" y="116" fill="#fff" font-family="Consolas" font-size="12">z</text>
+              <path d="M 300 118 L 350 118" class="edge-teal" marker-end="url(#arrow-rb)"></path>
+              <text x="252" y="143" class="svg-small">Case 2: rotate at p</text>
+
+              <rect x="460" y="18" width="190" height="100" rx="6" class="cell-free"></rect>
+              <circle cx="545" cy="45" r="18" class="node-red"></circle><text x="540" y="50" fill="#fff" font-family="Consolas" font-size="12">g</text>
+              <circle cx="505" cy="88" r="17" class="node-dark"></circle><text x="500" y="93" fill="#fff" font-family="Consolas" font-size="12">p</text>
+              <circle cx="480" cy="112" r="15" class="node-red"></circle><text x="475" y="116" fill="#fff" font-family="Consolas" font-size="12">z</text>
+              <path d="M 525 55 C 485 60, 475 70, 470 100" class="edge-teal" marker-end="url(#arrow-rb)"></path>
+              <text x="484" y="143" class="svg-small">Case 3: rotate at g</text>
+            </g>
+
+            <g transform="translate(42 226)">
+              <text x="0" y="14" class="svg-small">RB-DELETE-FIXUP: x carries extra black; w is sibling</text>
+              <rect x="0" y="20" width="180" height="124" rx="6" class="cell-free"></rect>
+              <text x="12" y="43" class="svg-text">Case 1: w red</text>
+              <circle cx="86" cy="69" r="13" class="node-dark"></circle><text x="82" y="73" fill="#fff" font-family="Consolas" font-size="10">p</text>
+              <circle cx="46" cy="102" r="12" class="node"></circle><text x="41" y="106" class="svg-small">x+</text>
+              <circle cx="126" cy="102" r="12" class="node-red"></circle><text x="122" y="106" fill="#fff" font-family="Consolas" font-size="10">w</text>
+              <path d="M 76 80 L 55 93" class="edge"></path>
+              <path d="M 96 80 L 117 93" class="edge"></path>
+              <text x="12" y="132" class="svg-small">rotate at p; re-enter cases 2/3/4</text>
+
+              <rect x="202" y="20" width="180" height="124" rx="6" class="cell-free"></rect>
+              <text x="214" y="43" class="svg-text">Case 2: nephews black</text>
+              <circle cx="288" cy="69" r="13" class="node-dark"></circle><text x="284" y="73" fill="#fff" font-family="Consolas" font-size="10">p</text>
+              <circle cx="248" cy="102" r="12" class="node"></circle><text x="243" y="106" class="svg-small">x+</text>
+              <circle cx="328" cy="102" r="12" class="node-dark"></circle><text x="324" y="106" fill="#fff" font-family="Consolas" font-size="10">w</text>
+              <rect x="306" y="122" width="24" height="14" rx="3" class="nil"></rect>
+              <rect x="336" y="122" width="24" height="14" rx="3" class="nil"></rect>
+              <path d="M 278 80 L 257 93" class="edge"></path>
+              <path d="M 298 80 L 319 93" class="edge"></path>
+              <text x="214" y="132" class="svg-small">color w red; move extra black upward</text>
+
+              <rect x="404" y="20" width="180" height="124" rx="6" class="cell-free"></rect>
+              <text x="416" y="43" class="svg-text">Case 3: near red</text>
+              <circle cx="490" cy="69" r="13" class="node-dark"></circle><text x="486" y="73" fill="#fff" font-family="Consolas" font-size="10">p</text>
+              <circle cx="450" cy="102" r="12" class="node"></circle><text x="445" y="106" class="svg-small">x+</text>
+              <circle cx="530" cy="102" r="12" class="node-dark"></circle><text x="526" y="106" fill="#fff" font-family="Consolas" font-size="10">w</text>
+              <circle cx="512" cy="130" r="10" class="node-red"></circle><text x="508" y="134" fill="#fff" font-family="Consolas" font-size="9">n</text>
+              <rect x="542" y="123" width="24" height="14" rx="3" class="nil"></rect>
+              <path d="M 480 80 L 459 93" class="edge"></path>
+              <path d="M 500 80 L 521 93" class="edge"></path>
+              <path d="M 524 113 L 516 121" class="edge"></path>
+              <text x="416" y="152" class="svg-small">rotate at w, then Case 4</text>
+
+              <rect x="606" y="20" width="180" height="124" rx="6" class="cell-free"></rect>
+              <text x="618" y="43" class="svg-text">Case 4: far red</text>
+              <circle cx="692" cy="69" r="13" class="node-dark"></circle><text x="688" y="73" fill="#fff" font-family="Consolas" font-size="10">p</text>
+              <circle cx="652" cy="102" r="12" class="node"></circle><text x="647" y="106" class="svg-small">x+</text>
+              <circle cx="732" cy="102" r="12" class="node-dark"></circle><text x="728" y="106" fill="#fff" font-family="Consolas" font-size="10">w</text>
+              <circle cx="756" cy="130" r="10" class="node-red"></circle><text x="752" y="134" fill="#fff" font-family="Consolas" font-size="9">f</text>
+              <path d="M 682 80 L 661 93" class="edge"></path>
+              <path d="M 702 80 L 723 93" class="edge"></path>
+              <path d="M 740 113 L 752 121" class="edge"></path>
+              <text x="618" y="152" class="svg-small">rotate at p; remove extra black</text>
+              <path d="M 584 103 L 603 103" class="edge-teal" marker-end="url(#arrow-rb)"></path>
+            </g>
+          </svg>
+          <figcaption><code>doubly black</code> 是分析视角，用来追踪一份额外的 black contribution。实现仍只存 red/black。</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Operation</th><th>Worst-case bound</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>SEARCH</code>, <code>MINIMUM</code>, <code>MAXIMUM</code>, <code>SUCCESSOR</code></td><td><code>O(lg n)</code></td><td>Height bound from <code>black-height</code>.</td></tr>
+              <tr><td><code>LEFT-ROTATE</code>, <code>RIGHT-ROTATE</code></td><td><code>O(1)</code></td><td>Constant number of pointer writes.</td></tr>
+              <tr><td><code>RB-INSERT</code></td><td><code>O(lg n)</code></td><td>BST insert path plus fixup; at most two rotations.</td></tr>
+              <tr><td><code>RB-DELETE</code></td><td><code>O(lg n)</code></td><td>BST delete path plus fixup; at most three rotations.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ch14">
+        <h2><span class="chapter">Chapter 14</span>Augmenting Data Structures</h2>
+        <p class="lead">
+          Augmentation 的目标是复用成熟结构。选一个底层结构，加少量字段，证明字段可在原操作中局部维护，并用这些字段写新操作。
+        </p>
+
+        <h3>14.1 Dynamic order statistics</h3>
+        <p>
+          <code>order-statistic tree</code> 是 red-black tree 加字段 <code>size[x]</code>。定义为以 <code>x</code> 为根的 subtree 中 internal nodes 数量，并约定 <code>size[T.nil] = 0</code>。
+        </p>
+        <p>
+          <code>OS-SELECT</code> 返回第 <code>i</code> 小的元素，<code>OS-RANK</code> 返回节点在 inorder order 中的位置。这里的 rank 以树中节点为对象；有重复 key 时，rank 由树形位置和遍历顺序决定。
+        </p>
+        <div class="formula">x.size = x.left.size + x.right.size + 1</div>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 390" role="img" aria-label="Order-statistic tree select and size maintenance">
+            <defs>
+              <marker id="arrow-os" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="28" y="32" class="svg-title">Order-statistic tree: nodes display key | size</text>
+            <g transform="translate(92 62)">
+              <circle cx="300" cy="42" r="32" class="node"></circle><text x="276" y="48" class="svg-text">15 | 7</text>
+              <circle cx="170" cy="140" r="32" class="node"></circle><text x="150" y="146" class="svg-text">6 | 3</text>
+              <circle cx="430" cy="140" r="32" class="node"></circle><text x="406" y="146" class="svg-text">18 | 3</text>
+              <circle cx="100" cy="238" r="31" class="node"></circle><text x="82" y="244" class="svg-text">3 | 1</text>
+              <circle cx="240" cy="238" r="31" class="node"></circle><text x="218" y="244" class="svg-text">13 | 1</text>
+              <circle cx="370" cy="238" r="31" class="node"></circle><text x="348" y="244" class="svg-text">17 | 1</text>
+              <circle cx="500" cy="238" r="31" class="node"></circle><text x="478" y="244" class="svg-text">20 | 1</text>
+              <path d="M 275 63 L 194 119" class="edge"></path>
+              <path d="M 325 63 L 406 119" class="edge"></path>
+              <path d="M 151 164 L 118 214" class="edge"></path>
+              <path d="M 189 164 L 222 214" class="edge"></path>
+              <path d="M 411 164 L 388 214" class="edge"></path>
+              <path d="M 449 164 L 482 214" class="edge"></path>
+              <path d="M 300 78 L 430 106" class="edge-teal" marker-end="url(#arrow-os)"></path>
+              <path d="M 430 176 L 370 206" class="edge-teal" marker-end="url(#arrow-os)"></path>
+              <text x="560" y="92" class="svg-small">OS-SELECT(root, 5)</text>
+              <text x="560" y="122" class="svg-small">15: r = 4, i = 5 -> right, i = 1</text>
+              <text x="560" y="152" class="svg-small">18: r = 2, i = 1 -> left</text>
+              <text x="560" y="182" class="svg-small">return 17</text>
+            </g>
+          </svg>
+          <figcaption><code>OS-SELECT(x, i)</code> uses <code>r = x.left.size + 1</code>. <code>OS-RANK(T, x)</code> climbs upward and adds left-subtree sizes when moving from a right child.</figcaption>
+        </figure>
+
+        <div class="algorithm">
+          <div class="caption">Order-statistic procedures</div>
+<pre>OS-SELECT(x, i)
+    r = x.left.size + 1
+    if i == r
+        return x
+    else if i &lt; r
+        return OS-SELECT(x.left, i)
+    else
+        return OS-SELECT(x.right, i - r)
+
+OS-RANK(T, x)
+    r = x.left.size + 1
+    y = x
+    while y != T.root
+        if y == y.p.right
+            r = r + y.p.left.size + 1
+        y = y.p
+    return r</pre>
+        </div>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 390" role="img" aria-label="Size field maintenance during left rotation">
+            <defs>
+              <marker id="arrow-size" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+            </defs>
+            <text x="28" y="32" class="svg-title">Maintaining size during LEFT-ROTATE</text>
+            <g transform="translate(78 70)">
+              <circle cx="160" cy="50" r="28" class="node"></circle><text x="154" y="56" class="svg-text">x</text>
+              <circle cx="260" cy="142" r="28" class="node"></circle><text x="254" y="148" class="svg-text">y</text>
+              <circle cx="80" cy="142" r="24" class="node"></circle><text x="74" y="148" class="svg-text">A</text>
+              <circle cx="210" cy="230" r="24" class="node"></circle><text x="204" y="236" class="svg-text">B</text>
+              <circle cx="330" cy="230" r="24" class="node"></circle><text x="324" y="236" class="svg-text">C</text>
+              <path d="M 140 70 L 96 122" class="edge"></path>
+              <path d="M 181 70 L 240 122" class="edge"></path>
+              <path d="M 248 168 L 222 209" class="edge"></path>
+              <path d="M 276 168 L 318 209" class="edge"></path>
+              <path d="M 382 144 L 470 144" class="edge-teal" marker-end="url(#arrow-size)"></path>
+              <text x="405" y="118" class="svg-small">rotate</text>
+            </g>
+            <g transform="translate(545 70)">
+              <circle cx="160" cy="50" r="28" class="node"></circle><text x="154" y="56" class="svg-text">y</text>
+              <circle cx="70" cy="142" r="28" class="node"></circle><text x="64" y="148" class="svg-text">x</text>
+              <circle cx="250" cy="142" r="24" class="node"></circle><text x="244" y="148" class="svg-text">C</text>
+              <circle cx="20" cy="230" r="24" class="node"></circle><text x="14" y="236" class="svg-text">A</text>
+              <circle cx="120" cy="230" r="24" class="node"></circle><text x="114" y="236" class="svg-text">B</text>
+              <path d="M 140 70 L 90 122" class="edge"></path>
+              <path d="M 181 70 L 232 122" class="edge"></path>
+              <path d="M 56 168 L 32 209" class="edge"></path>
+              <path d="M 84 168 L 108 209" class="edge"></path>
+              <text x="0" y="286" class="svg-small">y.size = old x.size</text>
+              <text x="0" y="306" class="svg-small">x.size = A.size + B.size + 1</text>
+            </g>
+          </svg>
+          <figcaption>Rotation changes only <code>x</code> and <code>y</code> as subtree roots, so <code>size</code> updates take <code>O(1)</code>.</figcaption>
+        </figure>
+
+        <h3>14.2 How to augment a data structure</h3>
+        <ol>
+          <li>Choose an underlying data structure.</li>
+          <li>Determine additional information to maintain.</li>
+          <li>Verify that the additional information can be maintained by the original modifying operations.</li>
+          <li>Develop new operations.</li>
+        </ol>
+        <div class="definition">
+          <strong><code>Theorem 14.1 (Augmenting a red-black tree)</code>.</strong>
+          若每个节点的附加字段能由该节点及其 children 的信息计算，则 red-black insertion 和 deletion 可以维护该字段，且不改变 <code>O(lg n)</code> 渐近复杂度。Rotation 只需要重新计算常数个节点。
+        </div>
+        <p>
+          使用这个定理时，关键检查是字段能否由 <code>x</code>, <code>x.left</code>, <code>x.right</code> 的信息局部重算。<code>size</code> 与 <code>max</code> 都满足这个条件，所以它们可以跟随 red-black rotations 常数时间维护。
+        </p>
+
+        <h3>14.3 Interval trees</h3>
+        <p>
+          <code>interval tree</code> 存 <code>closed intervals</code>。每个节点有 <code>x.int</code>，以 <code>x.int.low</code> 作为 BST key；另有 <code>x.max</code>，表示以 <code>x</code> 为根的 subtree 中所有 interval 的最大 high endpoint。
+        </p>
+        <div class="formula">x.max = max(x.int.high, x.left.max, x.right.max)</div>
+        <div class="definition">
+          <strong><code>overlap</code>.</strong>
+          两个闭区间 <code>i</code> 和 <code>j</code> overlap 当且仅当 <code>i.low ≤ j.high</code> 且 <code>j.low ≤ i.high</code>。不 overlap 时，一定是其中一个在另一个左侧。
+        </div>
+        <p>
+          教材常用 <code>interval trichotomy</code> 做判断：两个闭区间要么 overlap，要么第一个完全在第二个左侧，要么第一个完全在第二个右侧。<code>INTERVAL-SEARCH</code> 的剪枝只依赖这个三分关系和 <code>x.max</code>。
+        </p>
+        <div class="algorithm">
+          <div class="caption">Interval-tree operations</div>
+<pre>INTERVAL-INSERT(T, x)
+    insert x by x.int.low as in a red-black tree
+    update max fields on the search path and during fixup rotations
+
+INTERVAL-DELETE(T, x)
+    delete x as in a red-black tree
+    update max fields on the affected path and during fixup rotations
+
+INTERVAL-SEARCH(T, i)
+    x = T.root
+    while x != T.nil and i does not overlap x.int
+        if x.left != T.nil and x.left.max >= i.low
+            x = x.left
+        else
+            x = x.right
+    return x</pre>
+        </div>
+
+        <figure class="figure">
+          <svg viewBox="0 0 920 420" role="img" aria-label="Interval tree search pruning">
+            <defs>
+              <marker id="arrow-int" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#287b72"></path>
+              </marker>
+              <marker id="arrow-skip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#a94442"></path>
+              </marker>
+            </defs>
+            <text x="28" y="32" class="svg-title">INTERVAL-SEARCH for i = [22, 25]</text>
+            <g transform="translate(90 58)">
+              <rect x="260" y="0" width="130" height="54" rx="6" class="node"></rect>
+              <text x="286" y="23" class="svg-text">[16,21]</text>
+              <text x="292" y="43" class="svg-small">max=30</text>
+              <rect x="118" y="98" width="130" height="54" rx="6" class="node"></rect>
+              <text x="144" y="121" class="svg-text">[8,9]</text>
+              <text x="151" y="141" class="svg-small">max=23</text>
+              <rect x="404" y="98" width="130" height="54" rx="6" class="node"></rect>
+              <text x="430" y="121" class="svg-text">[25,30]</text>
+              <text x="437" y="141" class="svg-small">max=30</text>
+              <rect x="28" y="198" width="130" height="54" rx="6" class="node"></rect>
+              <text x="54" y="221" class="svg-text">[5,8]</text>
+              <text x="61" y="241" class="svg-small">max=10</text>
+              <rect x="208" y="198" width="130" height="54" rx="6" class="node"></rect>
+              <text x="234" y="221" class="svg-text">[15,23]</text>
+              <text x="241" y="241" class="svg-small">max=23</text>
+              <path d="M 282 52 L 220 96" class="edge"></path>
+              <path d="M 368 52 L 430 96" class="edge"></path>
+              <path d="M 150 151 L 113 197" class="edge"></path>
+              <path d="M 216 151 L 252 197" class="edge"></path>
+
+              <path d="M 312 58 L 226 95" class="edge-teal" marker-end="url(#arrow-int)"></path>
+              <text x="500" y="40" class="svg-small">[16,21] does not overlap [22,25].</text>
+              <text x="500" y="76" class="svg-small">left.max = 23 >= 22, so the search goes left.</text>
+              <path d="M 188 155 L 273 195" class="edge-teal" marker-end="url(#arrow-int)"></path>
+              <text x="500" y="116" class="svg-small">[8,9] misses; left.max = 10 &lt; 22.</text>
+              <path d="M 168 226 C 190 270, 70 284, 40 256" class="edge-red" marker-end="url(#arrow-skip)"></path>
+              <text x="500" y="156" class="svg-small">Skip that left subtree.</text>
+              <text x="500" y="196" class="svg-small">Then search right and finds [15,23].</text>
+            </g>
+          </svg>
+          <figcaption><code>INTERVAL-SEARCH</code> goes left exactly when <code>x.left != T.nil</code> and <code>x.left.max >= i.low</code>; otherwise it goes right. <code>Theorem 14.2</code> proves it returns an overlap if one exists.</figcaption>
+        </figure>
+      </section>
+
+      <section id="tables">
+        <h2><span class="chapter">Reference</span>Complexity summary</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Structure</th><th>Operation</th><th>Bound</th><th>Condition</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>stack</code>, <code>queue</code></td><td><code>PUSH</code>, <code>POP</code>, <code>ENQUEUE</code>, <code>DEQUEUE</code></td><td><code>O(1)</code></td><td>Array slot available or occupied as required.</td></tr>
+              <tr><td><code>linked list</code></td><td><code>LIST-SEARCH</code></td><td><code>Θ(n)</code></td><td>Linear scan.</td></tr>
+              <tr><td><code>linked list</code></td><td><code>LIST-INSERT</code>, <code>LIST-DELETE</code></td><td><code>O(1)</code></td><td>Known node or insertion point.</td></tr>
+              <tr><td><code>direct-address table</code></td><td><code>SEARCH</code>, <code>INSERT</code>, <code>DELETE</code></td><td><code>O(1)</code></td><td>Universe size <code>m</code> is affordable.</td></tr>
+              <tr><td><code>hash table with chaining</code></td><td><code>SEARCH</code>, <code>INSERT</code>, <code>DELETE</code></td><td>expected <code>Θ(1 + α)</code></td><td><code>simple uniform hashing</code>.</td></tr>
+              <tr><td><code>open addressing</code></td><td>unsuccessful search / insertion</td><td>expected at most <code>1/(1-α)</code></td><td><code>uniform hashing</code>, <code>α &lt; 1</code>.</td></tr>
+              <tr><td><code>open addressing</code></td><td>successful search</td><td>expected at most <code>(1/α) ln(1/(1-α))</code></td><td><code>uniform hashing</code>.</td></tr>
+              <tr><td><code>perfect hashing</code></td><td><code>SEARCH</code></td><td>worst-case <code>O(1)</code></td><td>Static set, collision-free secondary tables.</td></tr>
+              <tr><td><code>binary search tree</code></td><td>query, insert, delete</td><td><code>O(h)</code></td><td><code>h</code> may be <code>n - 1</code>.</td></tr>
+              <tr><td><code>red-black tree</code></td><td>query, insert, delete</td><td><code>O(lg n)</code></td><td>Five red-black properties maintained.</td></tr>
+              <tr><td><code>order-statistic tree</code></td><td><code>OS-SELECT</code>, <code>OS-RANK</code></td><td><code>O(lg n)</code></td><td>Maintains <code>size</code> field.</td></tr>
+              <tr><td><code>interval tree</code></td><td><code>INTERVAL-SEARCH</code>, <code>INTERVAL-INSERT</code>, <code>INTERVAL-DELETE</code></td><td><code>O(lg n)</code></td><td>Maintains <code>max</code> field on top of a red-black tree.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="glossary">
+        <h2><span class="chapter">Glossary</span>Terms You Must Understand</h2>
+        <p class="lead">This section is intentionally English-only. Use it to check whether the original CLRS terms are attached to the right mental model.</p>
+        <div class="glossary">
+          <div class="term-card"><h4>dynamic set</h4><p>A set whose membership can change over time through insertion and deletion.</p><p>Recognize it by a fixed operation interface over changing elements.</p></div>
+          <div class="term-card"><h4>dictionary</h4><p>A dynamic set focused on inserting, deleting, and searching by key.</p><p>The key question is whether a requested key is present.</p></div>
+          <div class="term-card"><h4>key</h4><p>The part of an object used by the data structure to identify, order, or place the object.</p><p>Satellite data travels with the key but usually does not guide navigation.</p></div>
+          <div class="term-card"><h4>satellite data</h4><p>All data stored with an element other than the key.</p><p>It matters to the application, not to the structural decisions in most CLRS algorithms.</p></div>
+          <div class="term-card"><h4>stack</h4><p>A last-in, first-out dynamic set with PUSH and POP.</p><p>The array implementation tracks the top occupied position.</p></div>
+          <div class="term-card"><h4>queue</h4><p>A first-in, first-out dynamic set with ENQUEUE and DEQUEUE.</p><p>The circular array implementation uses head and tail indices to reuse slots.</p></div>
+          <div class="term-card"><h4>sentinel</h4><p>A dummy object used to eliminate boundary cases.</p><p>In linked lists and red-black trees, it replaces repeated NIL checks with one regular node-like object.</p></div>
+          <div class="term-card"><h4>free list</h4><p>A linked list of unused array positions or objects available for allocation.</p><p>Allocation removes its head; freeing pushes an object back onto the list.</p></div>
+          <div class="term-card"><h4>direct-address table</h4><p>An array indexed directly by keys from a small universe U.</p><p>It gives constant-time operations when the universe is small enough to store.</p></div>
+          <div class="term-card"><h4>collision</h4><p>A collision occurs when distinct keys map to the same hash table slot.</p><p>Hash table design is mostly about keeping collision handling cheap.</p></div>
+          <div class="term-card"><h4>chaining</h4><p>A collision-resolution method that stores all keys for the same slot in a linked list.</p><p>The load factor alpha predicts the expected chain length under the CLRS hashing assumption.</p></div>
+          <div class="term-card"><h4>hash function</h4><p>A function that maps keys from a universe U into table slots 0 through m - 1.</p><p>A useful hash function spreads regular key patterns across the available slots.</p></div>
+          <div class="term-card"><h4>load factor</h4><p>The ratio alpha = n / m for a hash table with n stored elements and m slots.</p><p>It predicts expected chain length and probe cost.</p></div>
+          <div class="term-card"><h4>simple uniform hashing</h4><p>The assumption that each key is equally likely to hash to any slot, independently of other keys.</p><p>It is an analysis assumption, not a property guaranteed by every practical hash function.</p></div>
+          <div class="term-card"><h4>universal hashing</h4><p>A randomized method that chooses a hash function from a family with bounded pairwise collision probability.</p><p>It protects the expected cost against fixed adversarial key sets.</p></div>
+          <div class="term-card"><h4>open addressing</h4><p>A collision-resolution method in which all keys are stored directly in the hash table array.</p><p>Search follows the same probe sequence that insertion would have followed.</p></div>
+          <div class="term-card"><h4>probe sequence</h4><p>The ordered list h(k,0), h(k,1), ..., h(k,m-1) of slots inspected for a key.</p><p>A good sequence spreads probes through the table without early repetition.</p></div>
+          <div class="term-card"><h4>DELETED marker</h4><p>A special table value used after deletion in open addressing.</p><p>It preserves search paths that pass through a removed slot.</p></div>
+          <div class="term-card"><h4>perfect hashing</h4><p>A static hashing scheme that guarantees worst-case O(1) lookup by building collision-free secondary tables.</p><p>The main tradeoff is construction work and extra but linear expected space.</p></div>
+          <div class="term-card"><h4>binary-search-tree property</h4><p>For every node, left-subtree keys are no larger and right-subtree keys are no smaller than the node key.</p><p>It is the reason inorder traversal returns sorted keys.</p></div>
+          <div class="term-card"><h4>randomly built binary search tree</h4><p>A BST formed by inserting the keys in a uniformly random order.</p><p>Its expected height is logarithmic, although a particular insertion order can still be poor.</p></div>
+          <div class="term-card"><h4>successor</h4><p>The node with the smallest key greater than a given node's key.</p><p>If the node has a right subtree, the successor is the minimum node in that subtree.</p></div>
+          <div class="term-card"><h4>transplant</h4><p>A pointer operation that replaces one subtree with another in its parent link.</p><p>It changes parent-child connections but does not decide which node should replace a deleted key.</p></div>
+          <div class="term-card"><h4>black-height</h4><p>The number of black nodes on any path from a node down to a descendant NIL leaf, excluding the node itself.</p><p>Equal black-height is the core height-control invariant in red-black trees.</p></div>
+          <div class="term-card"><h4>rotation</h4><p>A local tree transformation that preserves inorder key order while changing parent-child structure.</p><p>Red-black trees use rotations to restore shape after recoloring is insufficient.</p></div>
+          <div class="term-card"><h4>extra black</h4><p>An analysis device used after deleting a black node in a red-black tree.</p><p>The fixup procedure moves or removes this extra blackness until the properties hold again.</p></div>
+          <div class="term-card"><h4>augmentation</h4><p>The technique of adding maintained fields to an existing data structure to support new operations.</p><p>The field must be updateable within the original operation bounds.</p></div>
+          <div class="term-card"><h4>order-statistic tree</h4><p>A red-black tree augmented with subtree sizes.</p><p>It supports selection by rank and rank lookup in logarithmic time.</p></div>
+          <div class="term-card"><h4>rank</h4><p>The position of a node in an inorder walk of the tree.</p><p>With duplicate keys, rank is about tree order, not only numeric key value.</p></div>
+          <div class="term-card"><h4>closed interval</h4><p>An interval that includes both endpoints, written [low, high].</p><p>CLRS interval trees use closed intervals for the overlap test.</p></div>
+          <div class="term-card"><h4>max field</h4><p>The largest high endpoint stored anywhere in a node's subtree.</p><p>It lets INTERVAL-SEARCH decide whether the left subtree can contain an overlapping interval.</p></div>
+          <div class="term-card"><h4>interval tree</h4><p>A red-black tree storing intervals, ordered by low endpoint, with a max high-endpoint field per subtree.</p><p>The max field decides whether the left subtree can contain an overlap.</p></div>
+          <div class="term-card"><h4>overlap</h4><p>Two closed intervals overlap when each starts no later than the other ends.</p><p>The CLRS test is i.low <= j.high and j.low <= i.high.</p></div>
+        </div>
+      </section>
+
+      <section id="checks">
+        <h2><span class="chapter">Self-Test</span>Closed-book checks</h2>
+        <p class="lead">
+          每道题合上正文回答，展开后核对。答案短，重点放在定义、条件和代价。
+        </p>
+
+        <details>
+          <summary>1. <code>DELETE(S, x)</code> 在 dynamic-set 接口里通常接收什么？复杂度解释为什么要写清楚这一点？</summary>
+          <p>它通常接收元素或节点指针 <code>x</code>。若输入只有 key，成本包含 <code>SEARCH</code>；链表删除由 <code>O(1)</code> 变成搜索加删除。</p>
+        </details>
+        <details>
+          <summary>2. Sentinel linked list 的不变量是什么？</summary>
+          <p><code>L.nil.next</code> 指向第一个真实节点，<code>L.nil.prev</code> 指向最后一个真实节点；空表时两者都指向 <code>L.nil</code>。每个真实节点的 <code>prev</code> 和 <code>next</code> 互相回连。</p>
+        </details>
+        <details>
+          <summary>3. Chaining 的 <code>Θ(1 + α)</code> 依赖什么假设？</summary>
+          <p>依赖 <code>simple uniform hashing</code>。没有这个假设，所有 key 可以落在同一 chain，搜索退化到 <code>Θ(n)</code>。</p>
+        </details>
+        <details>
+          <summary>4. Open addressing 删除时为什么不能直接把 slot 设为 <code>NIL</code>？</summary>
+          <p>搜索遇到 <code>NIL</code> 会停止。若中间删除位置被设成 <code>NIL</code>，后面沿同一 probe sequence 插入的 key 可能无法被找到。</p>
+        </details>
+        <details>
+          <summary>5. BST 的 <code>TREE-SUCCESSOR(x)</code> 分哪两种情况？</summary>
+          <p>若 <code>x.right != NIL</code>，successor 是 <code>TREE-MINIMUM(x.right)</code>。否则向上走，直到第一次从某个 <code>ancestor</code> 的 left child 路径上来。</p>
+        </details>
+        <details>
+          <summary>6. Red-black tree 为什么能保证 <code>O(lg n)</code> 高度？</summary>
+          <p>红节点不能有红孩子，且每条到 NIL leaf 的路径 black count 相同。最长路径至多把黑节点之间插入红节点，长度不超过最短黑路径的大约两倍。</p>
+        </details>
+        <details>
+          <summary>7. Rotation 维护了什么，不维护什么？</summary>
+          <p>Rotation 维护 inorder key order 和 BST property。它不自动维护 red-black colors 或 augmented fields；这些需要 fixup 或字段重算。</p>
+        </details>
+        <details>
+          <summary>8. <code>OS-SELECT</code> 的关键局部变量 <code>r</code> 是什么？</summary>
+          <p><code>r = x.left.size + 1</code>，表示 <code>x</code> 在以 <code>x</code> 为根的 subtree 中的 rank。</p>
+        </details>
+        <details>
+          <summary>9. Interval tree 的 left-subtree pruning rule 是什么？</summary>
+          <p>若 <code>x.left != T.nil</code> 且 <code>x.left.max >= i.low</code>，左子树仍可能含 overlap，搜索左边；否则左子树所有 interval 都在查询左侧结束，搜索右边。</p>
+        </details>
+        <details>
+          <summary>10. Perfect hashing 适合什么集合？核心空间结论是什么？</summary>
+          <p>适合 static set。两层 universal hashing 可以做到 worst-case <code>O(1)</code> lookup，期望总空间为 <code>O(n)</code>。</p>
+        </details>
+      </section>
+
+      <p class="stamp">
+        Local lesson file: <code>D:\study\oxford-mcs-cs\lessons\0001-clrs-part-iii-data-structures.html</code>. Source basis: CLRS 3rd Edition, Part III, Ch.10-14.
+      </p>
+    </main>
+  </div>
+</body>
+</html>
